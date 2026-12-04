@@ -16,7 +16,7 @@ def rank(data):
         growth=max(-.1,min(.19,growth))
         quality=max(.5,min(1.6,.7+g['favorites']/max(1,g['visits'])*4+g['avg_session_min']*.012))
         projection=recent*30*math.exp(growth*20)*quality/(100000-g['visits'])
-        if n>=6 and max(a)>statistics.median(a)*4: projection*=.01
+        if n>=6 and max(a)>statistics.median(a)*4 and max(a)>sorted(a)[-3]*2: projection*=.01
         if drift<.78: projection*=.45
         if projection>2.2: picks.append((-projection,g['id']))
     return [x[1] for x in sorted(picks)[:10]]
